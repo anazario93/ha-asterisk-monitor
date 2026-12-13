@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Asterisk",
+        "description": "Configure one AMI connection and select monitoring modules. For voicemail, enter FreePBX mailbox numbers separated by commas; mailbox@context is also accepted.",
+        "data": {
+          "host": "Asterisk / FreePBX host",
+          "port": "AMI port",
+          "username": "AMI username",
+          "password": "AMI secret",
+          "enable_parking": "Enable call parking monitoring",
+          "enable_queues": "Enable queue monitoring",
+          "enable_voicemail": "Enable voicemail monitoring",
+          "parkinglot": "Parking lot",
+          "slot_start": "First parking slot",
+          "slot_end": "Last parking slot",
+          "queue_refresh_interval": "Queue refresh interval (seconds)",
+          "default_context": "Default voicemail context",
+          "mailboxes": "Voicemail mailboxes (comma-separated)",
+          "mailbox_refresh_interval": "Mailbox fallback refresh interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to AMI or authentication was rejected.",
+      "invalid_slot_range": "Enter a valid parking slot range.",
+      "slot_range_too_large": "The parking range cannot contain more than 200 slots.",
+      "mailboxes_required": "Enter at least one mailbox when voicemail monitoring is enabled."
+    },
+    "abort": { "already_configured": "This AMI connection is already configured." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Asterisk Monitor settings",
+        "description": "Update AMI credentials and monitoring module settings.",
+        "data": {
+          "host": "Asterisk / FreePBX host",
+          "port": "AMI port",
+          "username": "AMI username",
+          "password": "AMI secret",
+          "enable_parking": "Enable call parking monitoring",
+          "enable_queues": "Enable queue monitoring",
+          "enable_voicemail": "Enable voicemail monitoring",
+          "parkinglot": "Parking lot",
+          "slot_start": "First parking slot",
+          "slot_end": "Last parking slot",
+          "queue_refresh_interval": "Queue refresh interval (seconds)",
+          "default_context": "Default voicemail context",
+          "mailboxes": "Voicemail mailboxes (comma-separated)",
+          "mailbox_refresh_interval": "Mailbox fallback refresh interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to AMI or authentication was rejected.",
+      "invalid_slot_range": "Enter a valid parking slot range.",
+      "slot_range_too_large": "The parking range cannot contain more than 200 slots.",
+      "mailboxes_required": "Enter at least one mailbox when voicemail monitoring is enabled."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "waiting_calls": { "name": "Waiting Calls" },
+      "available_agents": { "name": "Available Agents" },
+      "waiting_callers": { "name": "Waiting Callers" },
+      "abandoned_calls": { "name": "Abandoned Calls" },
+      "parked_calls_count": { "name": "Total Parked Calls" },
+      "voicemail_new": { "name": "New Voicemail Messages" },
+      "voicemail_old": { "name": "Old Voicemail Messages" },
+      "voicemail_total": { "name": "Total Voicemail Messages" }
+    }
+  }
+}
