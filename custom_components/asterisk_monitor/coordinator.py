@@ -136,7 +136,7 @@ class AsteriskMonitorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return
         async with self._parking_lock:
             packets = await self.client.async_snapshot(
-                "ParkingStatus", {"Parkinglot": self.parkinglot}, "ParkingStatusComplete", timeout=15
+                "ParkedCalls", {"ParkingLot": self.parkinglot}, "ParkedCallsComplete", timeout=15
             )
             found: dict[str, dict[str, Any]] = {}
             for packet in packets:
