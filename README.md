@@ -2,7 +2,7 @@
 
 A unified Home Assistant custom integration for Asterisk / FreePBX. One AMI connection powers three independently configurable modules: call parking, queues, and voicemail.
 
-> **Development status: 0.1.1 — initial scaffold.** Test against your Asterisk/FreePBX installation before using this integration operationally. This is not yet a migration replacement for the existing parking and queue integrations.
+> **Development status: 0.1.1 — initial scaffold.** This is an early development release and needs testing against your Asterisk/FreePBX installation before operational use. It is not yet a migration replacement for the existing parking and queue integrations.
 
 ## Features
 
@@ -13,7 +13,7 @@ A unified Home Assistant custom integration for Asterisk / FreePBX. One AMI conn
 - Total parked calls sensor.
 
 ### Queues
-- Waiting calls and caller details.
+- Waiting calls and caller detail attributes.
 - Available agents deduplicated globally by AMI interface across queues.
 - Paused and in-call agents excluded from the available count.
 - Abandoned-call totals from each queue's `QueueParams` snapshot.
@@ -24,7 +24,7 @@ A unified Home Assistant custom integration for Asterisk / FreePBX. One AMI conn
 - Configurable default context (defaults to `default`).
 - Per-mailbox new, old, urgent, and total message sensors.
 - Aggregate new, old, and total voicemail sensors.
-- `MessageWaiting` events trigger an immediate `MailboxCount` refresh; periodic refresh reconciles counts.
+- `MessageWaiting` events trigger an immediate `MailboxCount` refresh; periodic refresh reconciles message counts.
 - Read-only: voicemail audio is not retrieved, played, or deleted.
 
 ## Installation via HACS
@@ -50,17 +50,17 @@ For FreePBX, enter mailbox numbers configured for the extensions. A value like `
 
 ## AMI permissions and security
 
-Create a dedicated AMI account with the minimum read/event permissions required by the enabled modules. Exact permission categories depend on the Asterisk version and manager configuration. Restrict AMI access to the Home Assistant host using the FreePBX/Asterisk ACL and firewall. Do not expose TCP 5038 to the public internet. Treat caller IDs and voicemail metadata as sensitive.
+Create a dedicated AMI account with the minimum read/event permissions required by enabled modules. Exact permission categories depend on Asterisk version and manager configuration. Restrict AMI access to the Home Assistant host using FreePBX/Asterisk ACLs and firewall rules. Do not expose TCP 5038 to the public internet. Treat caller IDs and voicemail metadata as sensitive.
 
 ## Compatibility and known limitations
 
-- Initial target: Asterisk 22 / FreePBX, using standard AMI actions/events (`QueueStatus`, `ParkingStatus`, `MailboxCount`, `MessageWaiting`).
+- Initial target: Asterisk 22 / FreePBX, using standard AMI actions/events (`QueueStatus`, `ParkingStatus`, `MailboxCount`, and `MessageWaiting`).
 - Queue refresh is a full snapshot; increase the interval on larger systems if needed.
 - Mailboxes are configured explicitly; automatic extension discovery is not included.
-- This integration uses one AMI connection for its own modules. Existing parking and queue integrations use separate config entries/connections until removed.
+- This integration uses one AMI connection for its own modules. Existing parking and queue integrations use separate connections until removed.
 - Existing entity IDs and Lovelace card compatibility must be checked during migration. Do not remove the older integrations until the new integration is validated.
-- This is an early development release. AMI behavior, permissions, Home Assistant compatibility, and live FreePBX behavior require testing.
+- Live AMI behavior, permissions, Home Assistant compatibility, and FreePBX behavior still require testing.
 
 ## Development
 
-The integration uses a shared AMI client and one coordinator. Parking, queue, and voicemail modules share the authenticated socket and event stream.
+The integration uses one shared AMI client and coordinator. Parking, queue, and voicemail data use the same authenticated socket and event stream.
