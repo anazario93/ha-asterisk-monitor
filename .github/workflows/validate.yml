@@ -1,0 +1,36 @@
+name: Validate integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile integration
+        run: python -m compileall -q custom_components/asterisk_monitor
+      - name: Validate JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in [Path("hacs.json"), *Path("custom_components/asterisk_monitor").glob("*.json")]:
+              json.loads(path.read_text(encoding="utf-8"))
+              print(f"Valid: {path}")
+          PY
+      - name: Validate manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("custom_components/asterisk_monitor/manifest.json").read_text())
+          assert manifest["domain"] == "asterisk_monitor"
+          assert manifest["config_flow"] is True
+          PY
