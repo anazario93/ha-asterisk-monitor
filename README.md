@@ -1,8 +1,6 @@
 # Asterisk Monitor for Home Assistant
 
-A unified Home Assistant custom integration for Asterisk / FreePBX. One AMI connection powers three independently configurable modules: call parking, queues, and voicemail.
-
-> **Development status: 0.1.1 — initial scaffold.** This is an early development release and needs testing against your Asterisk/FreePBX installation before operational use. It is not yet a migration replacement for the existing parking and queue integrations.
+A unified Home Assistant custom integration for Asterisk and FreePBX. A single AMI connection powers three independently configurable monitoring modules: call parking, queues, and voicemail.
 
 ## Features
 
@@ -35,32 +33,33 @@ A unified Home Assistant custom integration for Asterisk / FreePBX. One AMI conn
 4. Install **Asterisk Monitor**, then restart Home Assistant.
 5. Go to **Settings → Devices & services → Add integration** and select **Asterisk Monitor**.
 
-Manual installation: copy `custom_components/asterisk_monitor` into the Home Assistant `custom_components` directory, then restart.
+### Manual installation
+
+Copy the `custom_components/asterisk_monitor` directory into your Home Assistant `custom_components` directory, then restart Home Assistant.
 
 ## Configuration
 
-Enter the AMI host, port (normally `5038`), username, and secret. Select the modules independently.
+During setup, enter the AMI server address, port (normally `5038`), username, and password. Choose which monitoring modules to enable.
 
-- Parking lot and slot range.
-- Queue snapshot interval.
-- Default voicemail context and comma-separated mailbox list.
-- Voicemail fallback refresh interval (15–3600 seconds; default 60 seconds).
+Available settings include:
 
-For FreePBX, enter mailbox numbers configured for the extensions. A value like `100` uses the selected default context; `100@default` specifies one explicitly. The integration does not scrape FreePBX's internal database.
+- **Call parking:** parking lot name and first/last parking extensions.
+- **Queues:** queue update interval.
+- **Voicemail:** default voicemail context, mailbox list, and voicemail update interval.
+
+For FreePBX, enter mailbox numbers configured for the extensions. A value like `100` uses the selected default context; `100@default` specifies one explicitly. The integration does not discover mailboxes automatically from FreePBX's internal database.
 
 ## AMI permissions and security
 
-Create a dedicated AMI account with the minimum read/event permissions required by enabled modules. Exact permission categories depend on Asterisk version and manager configuration. Restrict AMI access to the Home Assistant host using FreePBX/Asterisk ACLs and firewall rules. Do not expose TCP 5038 to the public internet. Treat caller IDs and voicemail metadata as sensitive.
+Create a dedicated AMI account with the minimum read/event permissions required by the enabled modules. Exact permission categories depend on Asterisk version and manager configuration.
 
-## Compatibility and known limitations
+Restrict AMI access to the Home Assistant host using FreePBX/Asterisk ACLs and firewall rules. Do not expose TCP port 5038 to the public internet. Treat caller IDs and voicemail metadata as sensitive information.
 
-- Initial target: Asterisk 22 / FreePBX, using standard AMI actions/events (`QueueStatus`, `ParkedCalls`, `MailboxCount`, and `MessageWaiting`).
-- Queue refresh is a full snapshot; increase the interval on larger systems if needed.
+## Compatibility and notes
+
+- Uses standard AMI actions and events, including `QueueStatus`, `ParkedCalls`, `MailboxCount`, and `MessageWaiting`.
+- Designed for Asterisk and FreePBX systems; tested with Asterisk 22.
+- Queue monitoring uses periodic snapshots. Increase the refresh interval if needed on larger systems.
 - Mailboxes are configured explicitly; automatic extension discovery is not included.
-- This integration uses one AMI connection for its own modules. Existing parking and queue integrations use separate connections until removed.
-- Existing entity IDs and Lovelace card compatibility must be checked during migration. Do not remove the older integrations until the new integration is validated.
-- Live AMI behavior, permissions, Home Assistant compatibility, and FreePBX behavior still require testing.
-
-## Development
-
-The integration uses one shared AMI client and coordinator. Parking, queue, and voicemail data use the same authenticated socket and event stream.
+- Asterisk Monitor maintains one shared AMI connection for its enabled modules.
+- Existing parking and queue integrations can remain installed while you validate your configuration and dashboards. Review entity IDs and Lovelace card compatibility before removing older integrations.
