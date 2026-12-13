@@ -1,0 +1,109 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Asterisk",
+        "description": "Enter your Asterisk or FreePBX connection details, then choose which features to monitor. The AMI account must have permission to run the actions used by the enabled features.",
+        "data": {
+          "host": "Server address",
+          "port": "AMI port",
+          "username": "AMI username",
+          "password": "AMI password",
+          "enable_parking": "Monitor call parking",
+          "enable_queues": "Monitor call queues",
+          "enable_voicemail": "Monitor voicemail",
+          "parkinglot": "Parking lot name",
+          "slot_start": "First parking extension",
+          "slot_end": "Last parking extension",
+          "queue_refresh_interval": "Queue update interval (seconds)",
+          "default_context": "Default voicemail context",
+          "mailboxes": "Mailbox numbers",
+          "mailbox_refresh_interval": "Voicemail update interval (seconds)"
+        },
+        "data_description": {
+          "host": "The IP address or hostname of your Asterisk / FreePBX server.",
+          "port": "The AMI TCP port. The default is 5038.",
+          "username": "The username of the AMI account.",
+          "password": "The AMI account secret.",
+          "enable_parking": "Enable sensors for parked calls and parking slots.",
+          "enable_queues": "Enable sensors for queue activity, callers, agents, and abandoned calls.",
+          "enable_voicemail": "Enable voicemail message count sensors.",
+          "parkinglot": "The Asterisk parking lot to monitor. Usually default.",
+          "slot_start": "The first parking slot extension to monitor.",
+          "slot_end": "The last parking slot extension to monitor.",
+          "queue_refresh_interval": "How often queue information is refreshed. Lower values update more frequently.",
+          "default_context": "The voicemail context used when a mailbox is entered without @context.",
+          "mailboxes": "Enter mailbox numbers separated by commas. You can also specify a context, for example 100@default,101@default.",
+          "mailbox_refresh_interval": "How often mailbox counts are refreshed if no voicemail notification event is received."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to AMI or authentication was rejected.",
+      "invalid_slot_range": "Enter a valid parking slot range.",
+      "slot_range_too_large": "The parking range cannot contain more than 200 slots.",
+      "mailboxes_required": "Enter at least one mailbox when voicemail monitoring is enabled."
+    },
+    "abort": {
+      "already_configured": "This AMI connection is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Asterisk Monitor settings",
+        "description": "Update your server connection and monitoring preferences.",
+        "data": {
+          "host": "Server address",
+          "port": "AMI port",
+          "username": "AMI username",
+          "password": "AMI password",
+          "enable_parking": "Monitor call parking",
+          "enable_queues": "Monitor call queues",
+          "enable_voicemail": "Monitor voicemail",
+          "parkinglot": "Parking lot name",
+          "slot_start": "First parking extension",
+          "slot_end": "Last parking extension",
+          "queue_refresh_interval": "Queue update interval (seconds)",
+          "default_context": "Default voicemail context",
+          "mailboxes": "Mailbox numbers",
+          "mailbox_refresh_interval": "Voicemail update interval (seconds)"
+        },
+        "data_description": {
+          "host": "The IP address or hostname of your Asterisk / FreePBX server.",
+          "port": "The AMI TCP port. The default is 5038.",
+          "username": "The username of the AMI account.",
+          "password": "The AMI account secret.",
+          "enable_parking": "Enable sensors for parked calls and parking slots.",
+          "enable_queues": "Enable sensors for queue activity, callers, agents, and abandoned calls.",
+          "enable_voicemail": "Enable voicemail message count sensors.",
+          "parkinglot": "The Asterisk parking lot to monitor. Usually default.",
+          "slot_start": "The first parking slot extension to monitor.",
+          "slot_end": "The last parking slot extension to monitor.",
+          "queue_refresh_interval": "How often queue information is refreshed. Lower values update more frequently.",
+          "default_context": "The voicemail context used when a mailbox is entered without @context.",
+          "mailboxes": "Enter mailbox numbers separated by commas. You can also specify a context, for example 100@default,101@default.",
+          "mailbox_refresh_interval": "How often mailbox counts are refreshed if no voicemail notification event is received."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to AMI or authentication was rejected.",
+      "invalid_slot_range": "Enter a valid parking slot range.",
+      "slot_range_too_large": "The parking range cannot contain more than 200 slots.",
+      "mailboxes_required": "Enter at least one mailbox when voicemail monitoring is enabled."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "waiting_calls": { "name": "Waiting Calls" },
+      "available_agents": { "name": "Available Agents" },
+      "waiting_callers": { "name": "Waiting Callers" },
+      "abandoned_calls": { "name": "Abandoned Calls" },
+      "parked_calls_count": { "name": "Total Parked Calls" },
+      "voicemail_new": { "name": "New Voicemail Messages" },
+      "voicemail_old": { "name": "Old Voicemail Messages" },
+      "voicemail_total": { "name": "Total Voicemail Messages" }
+    }
+  }
+}
