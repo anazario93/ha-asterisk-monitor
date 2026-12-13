@@ -54,7 +54,7 @@ Create a dedicated AMI account with the minimum read/event permissions required 
 
 ## Compatibility and known limitations
 
-- Initial target: Asterisk 22 / FreePBX, using standard AMI actions/events (`QueueStatus`, `ParkingStatus`, `MailboxCount`, and `MessageWaiting`).
+- Initial target: Asterisk 22 / FreePBX, using standard AMI actions/events (`QueueStatus`, `ParkedCalls`, `MailboxCount`, and `MessageWaiting`).
 - Queue refresh is a full snapshot; increase the interval on larger systems if needed.
 - Mailboxes are configured explicitly; automatic extension discovery is not included.
 - This integration uses one AMI connection for its own modules. Existing parking and queue integrations use separate connections until removed.
